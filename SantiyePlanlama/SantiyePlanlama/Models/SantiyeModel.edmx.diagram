@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="c604ceeca7114a82a766a1ae22b3b097" Name="Diagram1">
+        <EntityTypeShape EntityType="SantiyeModel.kullanicilar" Width="1.5" PointX="0.75" PointY="3.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="SantiyeModel.malzeme_talepleri" Width="1.5" PointX="5.25" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SantiyeModel.malzemeler" Width="1.5" PointX="3" PointY="3.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="SantiyeModel.santiyeler" Width="1.5" PointX="3" PointY="7" IsExpanded="true" />
+        <EntityTypeShape EntityType="SantiyeModel.stok_hareketleri" Width="1.5" PointX="7.5" PointY="7" IsExpanded="true" />
+        <EntityTypeShape EntityType="SantiyeModel.stoklar" Width="1.5" PointX="5.25" PointY="9.125" IsExpanded="true" />
+        <AssociationConnector Association="SantiyeModel.malzeme_talepleri_talep_eden_id_fkey" ManuallyRouted="false" />
+        <AssociationConnector Association="SantiyeModel.santiyeler_santiye_sefi_id_fkey" ManuallyRouted="false" />
+        <AssociationConnector Association="SantiyeModel.malzeme_talepleri_malzeme_id_fkey" ManuallyRouted="false" />
+        <AssociationConnector Association="SantiyeModel.malzeme_talepleri_santiye_id_fkey" ManuallyRouted="false" />
+        <AssociationConnector Association="SantiyeModel.stok_hareketleri_talep_id_fkey" ManuallyRouted="false" />
+        <AssociationConnector Association="SantiyeModel.stoklar_malzeme_id_fkey" ManuallyRouted="false" />
+        <AssociationConnector Association="SantiyeModel.stoklar_santiye_id_fkey" ManuallyRouted="false" />
+        <AssociationConnector Association="SantiyeModel.stok_hareketleri_stok_id_fkey" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

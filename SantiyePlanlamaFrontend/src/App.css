@@ -1,0 +1,55 @@
+.auth-sayfa {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background-color: #e9edf2;
+}
+
+.auth-kutu {
+    width: 100%;
+    max-width: 460px;
+    border-radius: 12px;
+}
+
+.auth-logo {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #243447;
+    color: #fbbf24;
+    font-size: 30px;
+    border-radius: 12px;
+}
+
+.auth-kutu .form-control {
+    min-height: 44px;
+}
+
+.auth-kutu .form-label {
+    font-weight: 500;
+}
+
+.auth-kutu .btn-dark {
+    background-color: #243447;
+    border-color: #243447;
+}
+
+.auth-kutu .btn-dark:hover {
+    background-color: #182431;
+}
+
+.atama-cikis .cikis-buton {
+    background-color: #243447;
+    color: white;
+    justify-content: center;
+}
+
+.atama-cikis .cikis-buton:hover {
+    background-color: #34485e;
+    color: white;
+}

@@ -1,0 +1,78 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\furka\\source\\repos\\SantiyePlanlama\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{5B897F0C-EC75-44E2-B870-13382FFA4C92}|SantiyePlanlama\\SantiyePlanlama.csproj|c:\\users\\furka\\source\\repos\\santiyeplanlama\\santiyeplanlama\\controllers\\depocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5B897F0C-EC75-44E2-B870-13382FFA4C92}|SantiyePlanlama\\SantiyePlanlama.csproj|solutionrelative:santiyeplanlama\\controllers\\depocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5B897F0C-EC75-44E2-B870-13382FFA4C92}|SantiyePlanlama\\SantiyePlanlama.csproj|c:\\users\\furka\\source\\repos\\santiyeplanlama\\santiyeplanlama\\controllers\\malzemetaleplericontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5B897F0C-EC75-44E2-B870-13382FFA4C92}|SantiyePlanlama\\SantiyePlanlama.csproj|solutionrelative:santiyeplanlama\\controllers\\malzemetaleplericontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5B897F0C-EC75-44E2-B870-13382FFA4C92}|SantiyePlanlama\\SantiyePlanlama.csproj|c:\\users\\furka\\source\\repos\\santiyeplanlama\\santiyeplanlama\\controllers\\dashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5B897F0C-EC75-44E2-B870-13382FFA4C92}|SantiyePlanlama\\SantiyePlanlama.csproj|solutionrelative:santiyeplanlama\\controllers\\dashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "DepoController.cs",
+              "DocumentMoniker": "C:\\Users\\furka\\source\\repos\\SantiyePlanlama\\SantiyePlanlama\\Controllers\\DepoController.cs",
+              "RelativeDocumentMoniker": "SantiyePlanlama\\Controllers\\DepoController.cs",
+              "ToolTip": "C:\\Users\\furka\\source\\repos\\SantiyePlanlama\\SantiyePlanlama\\Controllers\\DepoController.cs",
+              "RelativeToolTip": "SantiyePlanlama\\Controllers\\DepoController.cs",
+              "ViewState": "AgIAAL8AAAAAAAAAAAAIwNoAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T10:40:06.7Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MalzemeTalepleriController.cs",
+              "DocumentMoniker": "C:\\Users\\furka\\source\\repos\\SantiyePlanlama\\SantiyePlanlama\\Controllers\\MalzemeTalepleriController.cs",
+              "RelativeDocumentMoniker": "SantiyePlanlama\\Controllers\\MalzemeTalepleriController.cs",
+              "ToolTip": "C:\\Users\\furka\\source\\repos\\SantiyePlanlama\\SantiyePlanlama\\Controllers\\MalzemeTalepleriController.cs",
+              "RelativeToolTip": "SantiyePlanlama\\Controllers\\MalzemeTalepleriController.cs",
+              "ViewState": "AgIAALIAAAAAAAAAAAAuwL0AAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T10:38:59.388Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "DashboardController.cs",
+              "DocumentMoniker": "C:\\Users\\furka\\source\\repos\\SantiyePlanlama\\SantiyePlanlama\\Controllers\\DashboardController.cs",
+              "RelativeDocumentMoniker": "SantiyePlanlama\\Controllers\\DashboardController.cs",
+              "ToolTip": "C:\\Users\\furka\\source\\repos\\SantiyePlanlama\\SantiyePlanlama\\Controllers\\DashboardController.cs",
+              "RelativeToolTip": "SantiyePlanlama\\Controllers\\DashboardController.cs",
+              "ViewState": "AgIAAFEAAAAAAAAAAAAIwF8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T10:35:04.606Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

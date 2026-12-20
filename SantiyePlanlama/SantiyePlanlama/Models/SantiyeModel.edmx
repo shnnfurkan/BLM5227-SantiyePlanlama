@@ -1,0 +1,525 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="SantiyeModel.Store" Provider="Npgsql" ProviderManifestToken="15.17" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="kullanicilar">
+          <Key>
+            <PropertyRef Name="kullanici_id" />
+          </Key>
+          <Property Name="kullanici_id" Type="int4" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ad_soyad" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="e_posta" Type="varchar" MaxLength="150" Nullable="false" />
+          <Property Name="sifre" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="rol" Type="varchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <EntityType Name="malzeme_talepleri">
+          <Key>
+            <PropertyRef Name="talep_id" />
+          </Key>
+          <Property Name="talep_id" Type="int4" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="santiye_id" Type="int4" Nullable="false" />
+          <Property Name="malzeme_id" Type="int4" Nullable="false" />
+          <Property Name="talep_eden_id" Type="int4" Nullable="false" />
+          <Property Name="miktar" Type="int4" Nullable="false" />
+          <Property Name="tarih" Type="date" Nullable="false" />
+          <Property Name="durum" Type="varchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <EntityType Name="malzemeler">
+          <Key>
+            <PropertyRef Name="malzeme_id" />
+          </Key>
+          <Property Name="malzeme_id" Type="int4" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="malzeme_adi" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="kategori" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="birim" Type="varchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <EntityType Name="santiyeler">
+          <Key>
+            <PropertyRef Name="santiye_id" />
+          </Key>
+          <Property Name="santiye_id" Type="int4" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="santiye_sefi_id" Type="int4" />
+          <Property Name="santiye_adi" Type="varchar" MaxLength="150" Nullable="false" />
+          <Property Name="adres" Type="varchar" MaxLength="250" Nullable="false" />
+          <Property Name="baslangic_tarihi" Type="date" Nullable="false" />
+          <Property Name="bitis_tarihi" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="stok_hareketleri">
+          <Key>
+            <PropertyRef Name="hareket_id" />
+          </Key>
+          <Property Name="hareket_id" Type="int4" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="stok_id" Type="int4" Nullable="false" />
+          <Property Name="talep_id" Type="int4" />
+          <Property Name="hareket_tipi" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="miktar" Type="int4" Nullable="false" />
+          <Property Name="tarih" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="stoklar">
+          <Key>
+            <PropertyRef Name="stok_id" />
+          </Key>
+          <Property Name="stok_id" Type="int4" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="santiye_id" Type="int4" Nullable="false" />
+          <Property Name="malzeme_id" Type="int4" Nullable="false" />
+          <Property Name="miktar" Type="int4" Nullable="false" />
+          <Property Name="minimum_miktar" Type="int4" Nullable="false" />
+        </EntityType>
+        <Association Name="malzeme_talepleri_malzeme_id_fkey">
+          <End Role="malzemeler" Type="Self.malzemeler" Multiplicity="1" />
+          <End Role="malzeme_talepleri" Type="Self.malzeme_talepleri" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="malzemeler">
+              <PropertyRef Name="malzeme_id" />
+            </Principal>
+            <Dependent Role="malzeme_talepleri">
+              <PropertyRef Name="malzeme_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="malzeme_talepleri_santiye_id_fkey">
+          <End Role="santiyeler" Type="Self.santiyeler" Multiplicity="1" />
+          <End Role="malzeme_talepleri" Type="Self.malzeme_talepleri" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="santiyeler">
+              <PropertyRef Name="santiye_id" />
+            </Principal>
+            <Dependent Role="malzeme_talepleri">
+              <PropertyRef Name="santiye_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="malzeme_talepleri_talep_eden_id_fkey">
+          <End Role="kullanicilar" Type="Self.kullanicilar" Multiplicity="1" />
+          <End Role="malzeme_talepleri" Type="Self.malzeme_talepleri" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="kullanicilar">
+              <PropertyRef Name="kullanici_id" />
+            </Principal>
+            <Dependent Role="malzeme_talepleri">
+              <PropertyRef Name="talep_eden_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="santiyeler_santiye_sefi_id_fkey">
+          <End Role="kullanicilar" Type="Self.kullanicilar" Multiplicity="0..1" />
+          <End Role="santiyeler" Type="Self.santiyeler" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="kullanicilar">
+              <PropertyRef Name="kullanici_id" />
+            </Principal>
+            <Dependent Role="santiyeler">
+              <PropertyRef Name="santiye_sefi_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="stok_hareketleri_stok_id_fkey">
+          <End Role="stoklar" Type="Self.stoklar" Multiplicity="1" />
+          <End Role="stok_hareketleri" Type="Self.stok_hareketleri" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="stoklar">
+              <PropertyRef Name="stok_id" />
+            </Principal>
+            <Dependent Role="stok_hareketleri">
+              <PropertyRef Name="stok_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="stok_hareketleri_talep_id_fkey">
+          <End Role="malzeme_talepleri" Type="Self.malzeme_talepleri" Multiplicity="0..1" />
+          <End Role="stok_hareketleri" Type="Self.stok_hareketleri" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="malzeme_talepleri">
+              <PropertyRef Name="talep_id" />
+            </Principal>
+            <Dependent Role="stok_hareketleri">
+              <PropertyRef Name="talep_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="stoklar_malzeme_id_fkey">
+          <End Role="malzemeler" Type="Self.malzemeler" Multiplicity="1" />
+          <End Role="stoklar" Type="Self.stoklar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="malzemeler">
+              <PropertyRef Name="malzeme_id" />
+            </Principal>
+            <Dependent Role="stoklar">
+              <PropertyRef Name="malzeme_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="stoklar_santiye_id_fkey">
+          <End Role="santiyeler" Type="Self.santiyeler" Multiplicity="1" />
+          <End Role="stoklar" Type="Self.stoklar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="santiyeler">
+              <PropertyRef Name="santiye_id" />
+            </Principal>
+            <Dependent Role="stoklar">
+              <PropertyRef Name="santiye_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="SantiyeModelStoreContainer">
+          <EntitySet Name="kullanicilar" EntityType="Self.kullanicilar" Schema="public" store:Type="Tables" />
+          <EntitySet Name="malzeme_talepleri" EntityType="Self.malzeme_talepleri" Schema="public" store:Type="Tables" />
+          <EntitySet Name="malzemeler" EntityType="Self.malzemeler" Schema="public" store:Type="Tables" />
+          <EntitySet Name="santiyeler" EntityType="Self.santiyeler" Schema="public" store:Type="Tables" />
+          <EntitySet Name="stok_hareketleri" EntityType="Self.stok_hareketleri" Schema="public" store:Type="Tables" />
+          <EntitySet Name="stoklar" EntityType="Self.stoklar" Schema="public" store:Type="Tables" />
+          <AssociationSet Name="malzeme_talepleri_malzeme_id_fkey" Association="Self.malzeme_talepleri_malzeme_id_fkey">
+            <End Role="malzemeler" EntitySet="malzemeler" />
+            <End Role="malzeme_talepleri" EntitySet="malzeme_talepleri" />
+          </AssociationSet>
+          <AssociationSet Name="malzeme_talepleri_santiye_id_fkey" Association="Self.malzeme_talepleri_santiye_id_fkey">
+            <End Role="santiyeler" EntitySet="santiyeler" />
+            <End Role="malzeme_talepleri" EntitySet="malzeme_talepleri" />
+          </AssociationSet>
+          <AssociationSet Name="malzeme_talepleri_talep_eden_id_fkey" Association="Self.malzeme_talepleri_talep_eden_id_fkey">
+            <End Role="kullanicilar" EntitySet="kullanicilar" />
+            <End Role="malzeme_talepleri" EntitySet="malzeme_talepleri" />
+          </AssociationSet>
+          <AssociationSet Name="santiyeler_santiye_sefi_id_fkey" Association="Self.santiyeler_santiye_sefi_id_fkey">
+            <End Role="kullanicilar" EntitySet="kullanicilar" />
+            <End Role="santiyeler" EntitySet="santiyeler" />
+          </AssociationSet>
+          <AssociationSet Name="stok_hareketleri_stok_id_fkey" Association="Self.stok_hareketleri_stok_id_fkey">
+            <End Role="stoklar" EntitySet="stoklar" />
+            <End Role="stok_hareketleri" EntitySet="stok_hareketleri" />
+          </AssociationSet>
+          <AssociationSet Name="stok_hareketleri_talep_id_fkey" Association="Self.stok_hareketleri_talep_id_fkey">
+            <End Role="malzeme_talepleri" EntitySet="malzeme_talepleri" />
+            <End Role="stok_hareketleri" EntitySet="stok_hareketleri" />
+          </AssociationSet>
+          <AssociationSet Name="stoklar_malzeme_id_fkey" Association="Self.stoklar_malzeme_id_fkey">
+            <End Role="malzemeler" EntitySet="malzemeler" />
+            <End Role="stoklar" EntitySet="stoklar" />
+          </AssociationSet>
+          <AssociationSet Name="stoklar_santiye_id_fkey" Association="Self.stoklar_santiye_id_fkey">
+            <End Role="santiyeler" EntitySet="santiyeler" />
+            <End Role="stoklar" EntitySet="stoklar" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="SantiyeModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="kullanicilar">
+          <Key>
+            <PropertyRef Name="kullanici_id" />
+          </Key>
+          <Property Name="kullanici_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ad_soyad" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="e_posta" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="sifre" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="rol" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="malzeme_talepleri" Relationship="Self.malzeme_talepleri_talep_eden_id_fkey" FromRole="kullanicilar" ToRole="malzeme_talepleri" />
+          <NavigationProperty Name="santiyeler" Relationship="Self.santiyeler_santiye_sefi_id_fkey" FromRole="kullanicilar" ToRole="santiyeler" />
+        </EntityType>
+        <EntityType Name="malzeme_talepleri">
+          <Key>
+            <PropertyRef Name="talep_id" />
+          </Key>
+          <Property Name="talep_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="santiye_id" Type="Int32" Nullable="false" />
+          <Property Name="malzeme_id" Type="Int32" Nullable="false" />
+          <Property Name="talep_eden_id" Type="Int32" Nullable="false" />
+          <Property Name="miktar" Type="Int32" Nullable="false" />
+          <Property Name="tarih" Type="DateTime" Precision="0" Nullable="false" />
+          <Property Name="durum" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="kullanicilar" Relationship="Self.malzeme_talepleri_talep_eden_id_fkey" FromRole="malzeme_talepleri" ToRole="kullanicilar" />
+          <NavigationProperty Name="malzemeler" Relationship="Self.malzeme_talepleri_malzeme_id_fkey" FromRole="malzeme_talepleri" ToRole="malzemeler" />
+          <NavigationProperty Name="santiyeler" Relationship="Self.malzeme_talepleri_santiye_id_fkey" FromRole="malzeme_talepleri" ToRole="santiyeler" />
+          <NavigationProperty Name="stok_hareketleri" Relationship="Self.stok_hareketleri_talep_id_fkey" FromRole="malzeme_talepleri" ToRole="stok_hareketleri" />
+        </EntityType>
+        <EntityType Name="malzemeler">
+          <Key>
+            <PropertyRef Name="malzeme_id" />
+          </Key>
+          <Property Name="malzeme_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="malzeme_adi" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="kategori" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="birim" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="malzeme_talepleri" Relationship="Self.malzeme_talepleri_malzeme_id_fkey" FromRole="malzemeler" ToRole="malzeme_talepleri" />
+          <NavigationProperty Name="stoklar" Relationship="Self.stoklar_malzeme_id_fkey" FromRole="malzemeler" ToRole="stoklar" />
+        </EntityType>
+        <EntityType Name="santiyeler">
+          <Key>
+            <PropertyRef Name="santiye_id" />
+          </Key>
+          <Property Name="santiye_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="santiye_sefi_id" Type="Int32" />
+          <Property Name="santiye_adi" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="adres" Type="String" MaxLength="250" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="baslangic_tarihi" Type="DateTime" Precision="0" Nullable="false" />
+          <Property Name="bitis_tarihi" Type="DateTime" Precision="0" Nullable="false" />
+          <NavigationProperty Name="kullanicilar" Relationship="Self.santiyeler_santiye_sefi_id_fkey" FromRole="santiyeler" ToRole="kullanicilar" />
+          <NavigationProperty Name="malzeme_talepleri" Relationship="Self.malzeme_talepleri_santiye_id_fkey" FromRole="santiyeler" ToRole="malzeme_talepleri" />
+          <NavigationProperty Name="stoklar" Relationship="Self.stoklar_santiye_id_fkey" FromRole="santiyeler" ToRole="stoklar" />
+        </EntityType>
+        <EntityType Name="stok_hareketleri">
+          <Key>
+            <PropertyRef Name="hareket_id" />
+          </Key>
+          <Property Name="hareket_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="stok_id" Type="Int32" Nullable="false" />
+          <Property Name="talep_id" Type="Int32" />
+          <Property Name="hareket_tipi" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="miktar" Type="Int32" Nullable="false" />
+          <Property Name="tarih" Type="DateTime" Precision="0" Nullable="false" />
+          <NavigationProperty Name="malzeme_talepleri" Relationship="Self.stok_hareketleri_talep_id_fkey" FromRole="stok_hareketleri" ToRole="malzeme_talepleri" />
+          <NavigationProperty Name="stoklar" Relationship="Self.stok_hareketleri_stok_id_fkey" FromRole="stok_hareketleri" ToRole="stoklar" />
+        </EntityType>
+        <EntityType Name="stoklar">
+          <Key>
+            <PropertyRef Name="stok_id" />
+          </Key>
+          <Property Name="stok_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="santiye_id" Type="Int32" Nullable="false" />
+          <Property Name="malzeme_id" Type="Int32" Nullable="false" />
+          <Property Name="miktar" Type="Int32" Nullable="false" />
+          <Property Name="minimum_miktar" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="malzemeler" Relationship="Self.stoklar_malzeme_id_fkey" FromRole="stoklar" ToRole="malzemeler" />
+          <NavigationProperty Name="santiyeler" Relationship="Self.stoklar_santiye_id_fkey" FromRole="stoklar" ToRole="santiyeler" />
+          <NavigationProperty Name="stok_hareketleri" Relationship="Self.stok_hareketleri_stok_id_fkey" FromRole="stoklar" ToRole="stok_hareketleri" />
+        </EntityType>
+        <Association Name="malzeme_talepleri_talep_eden_id_fkey">
+          <End Role="kullanicilar" Type="Self.kullanicilar" Multiplicity="1" />
+          <End Role="malzeme_talepleri" Type="Self.malzeme_talepleri" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="kullanicilar">
+              <PropertyRef Name="kullanici_id" />
+            </Principal>
+            <Dependent Role="malzeme_talepleri">
+              <PropertyRef Name="talep_eden_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="santiyeler_santiye_sefi_id_fkey">
+          <End Role="kullanicilar" Type="Self.kullanicilar" Multiplicity="0..1" />
+          <End Role="santiyeler" Type="Self.santiyeler" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="kullanicilar">
+              <PropertyRef Name="kullanici_id" />
+            </Principal>
+            <Dependent Role="santiyeler">
+              <PropertyRef Name="santiye_sefi_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="malzeme_talepleri_malzeme_id_fkey">
+          <End Role="malzemeler" Type="Self.malzemeler" Multiplicity="1" />
+          <End Role="malzeme_talepleri" Type="Self.malzeme_talepleri" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="malzemeler">
+              <PropertyRef Name="malzeme_id" />
+            </Principal>
+            <Dependent Role="malzeme_talepleri">
+              <PropertyRef Name="malzeme_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="malzeme_talepleri_santiye_id_fkey">
+          <End Role="santiyeler" Type="Self.santiyeler" Multiplicity="1" />
+          <End Role="malzeme_talepleri" Type="Self.malzeme_talepleri" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="santiyeler">
+              <PropertyRef Name="santiye_id" />
+            </Principal>
+            <Dependent Role="malzeme_talepleri">
+              <PropertyRef Name="santiye_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="stok_hareketleri_talep_id_fkey">
+          <End Role="malzeme_talepleri" Type="Self.malzeme_talepleri" Multiplicity="0..1" />
+          <End Role="stok_hareketleri" Type="Self.stok_hareketleri" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="malzeme_talepleri">
+              <PropertyRef Name="talep_id" />
+            </Principal>
+            <Dependent Role="stok_hareketleri">
+              <PropertyRef Name="talep_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="stoklar_malzeme_id_fkey">
+          <End Role="malzemeler" Type="Self.malzemeler" Multiplicity="1" />
+          <End Role="stoklar" Type="Self.stoklar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="malzemeler">
+              <PropertyRef Name="malzeme_id" />
+            </Principal>
+            <Dependent Role="stoklar">
+              <PropertyRef Name="malzeme_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="stoklar_santiye_id_fkey">
+          <End Role="santiyeler" Type="Self.santiyeler" Multiplicity="1" />
+          <End Role="stoklar" Type="Self.stoklar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="santiyeler">
+              <PropertyRef Name="santiye_id" />
+            </Principal>
+            <Dependent Role="stoklar">
+              <PropertyRef Name="santiye_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="stok_hareketleri_stok_id_fkey">
+          <End Role="stoklar" Type="Self.stoklar" Multiplicity="1" />
+          <End Role="stok_hareketleri" Type="Self.stok_hareketleri" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="stoklar">
+              <PropertyRef Name="stok_id" />
+            </Principal>
+            <Dependent Role="stok_hareketleri">
+              <PropertyRef Name="stok_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="SantiyePlanlamaEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="kullanicilar" EntityType="Self.kullanicilar" />
+          <EntitySet Name="malzeme_talepleri" EntityType="Self.malzeme_talepleri" />
+          <EntitySet Name="malzemeler" EntityType="Self.malzemeler" />
+          <EntitySet Name="santiyeler" EntityType="Self.santiyeler" />
+          <EntitySet Name="stok_hareketleri" EntityType="Self.stok_hareketleri" />
+          <EntitySet Name="stoklar" EntityType="Self.stoklar" />
+          <AssociationSet Name="malzeme_talepleri_talep_eden_id_fkey" Association="Self.malzeme_talepleri_talep_eden_id_fkey">
+            <End Role="kullanicilar" EntitySet="kullanicilar" />
+            <End Role="malzeme_talepleri" EntitySet="malzeme_talepleri" />
+          </AssociationSet>
+          <AssociationSet Name="santiyeler_santiye_sefi_id_fkey" Association="Self.santiyeler_santiye_sefi_id_fkey">
+            <End Role="kullanicilar" EntitySet="kullanicilar" />
+            <End Role="santiyeler" EntitySet="santiyeler" />
+          </AssociationSet>
+          <AssociationSet Name="malzeme_talepleri_malzeme_id_fkey" Association="Self.malzeme_talepleri_malzeme_id_fkey">
+            <End Role="malzemeler" EntitySet="malzemeler" />
+            <End Role="malzeme_talepleri" EntitySet="malzeme_talepleri" />
+          </AssociationSet>
+          <AssociationSet Name="malzeme_talepleri_santiye_id_fkey" Association="Self.malzeme_talepleri_santiye_id_fkey">
+            <End Role="santiyeler" EntitySet="santiyeler" />
+            <End Role="malzeme_talepleri" EntitySet="malzeme_talepleri" />
+          </AssociationSet>
+          <AssociationSet Name="stok_hareketleri_talep_id_fkey" Association="Self.stok_hareketleri_talep_id_fkey">
+            <End Role="malzeme_talepleri" EntitySet="malzeme_talepleri" />
+            <End Role="stok_hareketleri" EntitySet="stok_hareketleri" />
+          </AssociationSet>
+          <AssociationSet Name="stoklar_malzeme_id_fkey" Association="Self.stoklar_malzeme_id_fkey">
+            <End Role="malzemeler" EntitySet="malzemeler" />
+            <End Role="stoklar" EntitySet="stoklar" />
+          </AssociationSet>
+          <AssociationSet Name="stoklar_santiye_id_fkey" Association="Self.stoklar_santiye_id_fkey">
+            <End Role="santiyeler" EntitySet="santiyeler" />
+            <End Role="stoklar" EntitySet="stoklar" />
+          </AssociationSet>
+          <AssociationSet Name="stok_hareketleri_stok_id_fkey" Association="Self.stok_hareketleri_stok_id_fkey">
+            <End Role="stoklar" EntitySet="stoklar" />
+            <End Role="stok_hareketleri" EntitySet="stok_hareketleri" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="SantiyeModelStoreContainer" CdmEntityContainer="SantiyePlanlamaEntities">
+          <EntitySetMapping Name="kullanicilar">
+            <EntityTypeMapping TypeName="SantiyeModel.kullanicilar">
+              <MappingFragment StoreEntitySet="kullanicilar">
+                <ScalarProperty Name="kullanici_id" ColumnName="kullanici_id" />
+                <ScalarProperty Name="ad_soyad" ColumnName="ad_soyad" />
+                <ScalarProperty Name="e_posta" ColumnName="e_posta" />
+                <ScalarProperty Name="sifre" ColumnName="sifre" />
+                <ScalarProperty Name="rol" ColumnName="rol" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="malzeme_talepleri">
+            <EntityTypeMapping TypeName="SantiyeModel.malzeme_talepleri">
+              <MappingFragment StoreEntitySet="malzeme_talepleri">
+                <ScalarProperty Name="talep_id" ColumnName="talep_id" />
+                <ScalarProperty Name="santiye_id" ColumnName="santiye_id" />
+                <ScalarProperty Name="malzeme_id" ColumnName="malzeme_id" />
+                <ScalarProperty Name="talep_eden_id" ColumnName="talep_eden_id" />
+                <ScalarProperty Name="miktar" ColumnName="miktar" />
+                <ScalarProperty Name="tarih" ColumnName="tarih" />
+                <ScalarProperty Name="durum" ColumnName="durum" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="malzemeler">
+            <EntityTypeMapping TypeName="SantiyeModel.malzemeler">
+              <MappingFragment StoreEntitySet="malzemeler">
+                <ScalarProperty Name="malzeme_id" ColumnName="malzeme_id" />
+                <ScalarProperty Name="malzeme_adi" ColumnName="malzeme_adi" />
+                <ScalarProperty Name="kategori" ColumnName="kategori" />
+                <ScalarProperty Name="birim" ColumnName="birim" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="santiyeler">
+            <EntityTypeMapping TypeName="SantiyeModel.santiyeler">
+              <MappingFragment StoreEntitySet="santiyeler">
+                <ScalarProperty Name="santiye_id" ColumnName="santiye_id" />
+                <ScalarProperty Name="santiye_sefi_id" ColumnName="santiye_sefi_id" />
+                <ScalarProperty Name="santiye_adi" ColumnName="santiye_adi" />
+                <ScalarProperty Name="adres" ColumnName="adres" />
+                <ScalarProperty Name="baslangic_tarihi" ColumnName="baslangic_tarihi" />
+                <ScalarProperty Name="bitis_tarihi" ColumnName="bitis_tarihi" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="stok_hareketleri">
+            <EntityTypeMapping TypeName="SantiyeModel.stok_hareketleri">
+              <MappingFragment StoreEntitySet="stok_hareketleri">
+                <ScalarProperty Name="hareket_id" ColumnName="hareket_id" />
+                <ScalarProperty Name="stok_id" ColumnName="stok_id" />
+                <ScalarProperty Name="talep_id" ColumnName="talep_id" />
+                <ScalarProperty Name="hareket_tipi" ColumnName="hareket_tipi" />
+                <ScalarProperty Name="miktar" ColumnName="miktar" />
+                <ScalarProperty Name="tarih" ColumnName="tarih" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="stoklar">
+            <EntityTypeMapping TypeName="SantiyeModel.stoklar">
+              <MappingFragment StoreEntitySet="stoklar">
+                <ScalarProperty Name="stok_id" ColumnName="stok_id" />
+                <ScalarProperty Name="santiye_id" ColumnName="santiye_id" />
+                <ScalarProperty Name="malzeme_id" ColumnName="malzeme_id" />
+                <ScalarProperty Name="miktar" ColumnName="miktar" />
+                <ScalarProperty Name="minimum_miktar" ColumnName="minimum_miktar" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

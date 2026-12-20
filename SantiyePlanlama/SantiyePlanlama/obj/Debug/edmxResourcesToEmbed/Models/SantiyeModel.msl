@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="SantiyeModelStoreContainer" CdmEntityContainer="SantiyePlanlamaEntities">
+    <EntitySetMapping Name="kullanicilar">
+      <EntityTypeMapping TypeName="SantiyeModel.kullanicilar">
+        <MappingFragment StoreEntitySet="kullanicilar">
+          <ScalarProperty Name="kullanici_id" ColumnName="kullanici_id" />
+          <ScalarProperty Name="ad_soyad" ColumnName="ad_soyad" />
+          <ScalarProperty Name="e_posta" ColumnName="e_posta" />
+          <ScalarProperty Name="sifre" ColumnName="sifre" />
+          <ScalarProperty Name="rol" ColumnName="rol" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="malzeme_talepleri">
+      <EntityTypeMapping TypeName="SantiyeModel.malzeme_talepleri">
+        <MappingFragment StoreEntitySet="malzeme_talepleri">
+          <ScalarProperty Name="talep_id" ColumnName="talep_id" />
+          <ScalarProperty Name="santiye_id" ColumnName="santiye_id" />
+          <ScalarProperty Name="malzeme_id" ColumnName="malzeme_id" />
+          <ScalarProperty Name="talep_eden_id" ColumnName="talep_eden_id" />
+          <ScalarProperty Name="miktar" ColumnName="miktar" />
+          <ScalarProperty Name="tarih" ColumnName="tarih" />
+          <ScalarProperty Name="durum" ColumnName="durum" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="malzemeler">
+      <EntityTypeMapping TypeName="SantiyeModel.malzemeler">
+        <MappingFragment StoreEntitySet="malzemeler">
+          <ScalarProperty Name="malzeme_id" ColumnName="malzeme_id" />
+          <ScalarProperty Name="malzeme_adi" ColumnName="malzeme_adi" />
+          <ScalarProperty Name="kategori" ColumnName="kategori" />
+          <ScalarProperty Name="birim" ColumnName="birim" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="santiyeler">
+      <EntityTypeMapping TypeName="SantiyeModel.santiyeler">
+        <MappingFragment StoreEntitySet="santiyeler">
+          <ScalarProperty Name="santiye_id" ColumnName="santiye_id" />
+          <ScalarProperty Name="santiye_sefi_id" ColumnName="santiye_sefi_id" />
+          <ScalarProperty Name="santiye_adi" ColumnName="santiye_adi" />
+          <ScalarProperty Name="adres" ColumnName="adres" />
+          <ScalarProperty Name="baslangic_tarihi" ColumnName="baslangic_tarihi" />
+          <ScalarProperty Name="bitis_tarihi" ColumnName="bitis_tarihi" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="stok_hareketleri">
+      <EntityTypeMapping TypeName="SantiyeModel.stok_hareketleri">
+        <MappingFragment StoreEntitySet="stok_hareketleri">
+          <ScalarProperty Name="hareket_id" ColumnName="hareket_id" />
+          <ScalarProperty Name="stok_id" ColumnName="stok_id" />
+          <ScalarProperty Name="talep_id" ColumnName="talep_id" />
+          <ScalarProperty Name="hareket_tipi" ColumnName="hareket_tipi" />
+          <ScalarProperty Name="miktar" ColumnName="miktar" />
+          <ScalarProperty Name="tarih" ColumnName="tarih" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="stoklar">
+      <EntityTypeMapping TypeName="SantiyeModel.stoklar">
+        <MappingFragment StoreEntitySet="stoklar">
+          <ScalarProperty Name="stok_id" ColumnName="stok_id" />
+          <ScalarProperty Name="santiye_id" ColumnName="santiye_id" />
+          <ScalarProperty Name="malzeme_id" ColumnName="malzeme_id" />
+          <ScalarProperty Name="miktar" ColumnName="miktar" />
+          <ScalarProperty Name="minimum_miktar" ColumnName="minimum_miktar" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

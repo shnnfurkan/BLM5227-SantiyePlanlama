@@ -1,0 +1,251 @@
+/* ANA PANEL */
+
+.panel {
+    display: flex;
+    min-height: 100vh;
+    background-color: #f1f5f9;
+}
+
+/* SOL MENÜ */
+
+.panel-menu {
+    width: 250px;
+    min-width: 250px;
+    min-height: 100vh;
+    background-color: #243447;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 14px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.panel-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 8px 5px 25px;
+    border-bottom: 1px solid #465568;
+}
+
+.panel-logo i {
+    font-size: 27px;
+    color: #fbbf24;
+}
+
+.menu-baslik {
+    font-size: 11px;
+    color: #aab8c9;
+    letter-spacing: 1px;
+    margin: 25px 12px 12px;
+}
+
+.panel-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.menu-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #dbe4ee;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 7px;
+    font-size: 14px;
+    transition: background-color 0.2s;
+}
+
+.menu-link i {
+    font-size: 18px;
+    width: 22px;
+}
+
+.menu-link:hover {
+    background-color: #34485e;
+    color: white;
+}
+
+.menu-link.aktif {
+    background-color: #405369;
+    color: white;
+}
+
+.menu-link.aktif i {
+    color: #fbbf24;
+}
+
+/* ÇIKIŞ */
+
+.panel-cikis {
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+.cikis-buton {
+    width: 100%;
+    border: none;
+    background: transparent;
+    text-align: left;
+}
+
+/* SAĞ İÇERİK */
+
+.panel-sag {
+    flex: 1;
+    min-width: 0;
+}
+
+.panel-header {
+    height: 70px;
+    background-color: white;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+}
+
+.panel-kullanici {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #475569;
+}
+
+.panel-icerik {
+    padding: 28px;
+}
+
+/* DASHBOARD */
+
+.dashboard-kart {
+    border-radius: 12px;
+    height: 100%;
+}
+
+.dashboard-ikon {
+    width: 54px;
+    height: 54px;
+    min-width: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 25px;
+}
+
+/* KÜÇÜK EKRANLAR */
+
+@media (max-width: 768px) {
+    .panel-menu {
+        width: 65px;
+        min-width: 65px;
+        padding: 12px 8px;
+    }
+
+    .panel-logo {
+        justify-content: center;
+    }
+
+    .panel-logo span,
+    .menu-baslik,
+    .menu-link span {
+        display: none;
+    }
+
+    .menu-link {
+        justify-content: center;
+        padding: 12px 5px;
+    }
+
+    .panel-header {
+        padding: 0 15px;
+    }
+
+    .panel-icerik {
+        padding: 16px;
+    }
+}
+
+/* SAYFA BAŞLIKLARI */
+
+.sayfa-baslik {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+/* LİSTE BAŞLIKLARI */
+
+.liste-baslik {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.arama-input {
+    width: 250px;
+    max-width: 100%;
+}
+
+/* TABLOLAR */
+
+.panel-icerik .card {
+    border-radius: 12px;
+}
+
+.panel-icerik .table {
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.panel-icerik .table th {
+    color: #475569;
+    font-weight: 600;
+    white-space: nowrap;
+    padding: 14px 12px;
+}
+
+.panel-icerik .table td {
+    padding: 14px 12px;
+    vertical-align: middle;
+}
+
+.panel-icerik .form-label {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.panel-icerik .btn-primary {
+    background-color: #243447;
+    border-color: #243447;
+}
+
+.panel-icerik .btn-primary:hover {
+    background-color: #34485e;
+    border-color: #34485e;
+}
+
+@media (max-width: 768px) {
+    .arama-input {
+        width: 100%;
+    }
+
+    .sayfa-baslik {
+        align-items: flex-start;
+    }
+}
